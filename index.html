@@ -70,7 +70,7 @@
     <summary>📞 Parents and emergency numbers</summary>
     <div class="body">
       <div id="lock" class="lock">
-        <p style="margin:6px 0 10px">Enter the PIN we gave you to see our phone numbers and the Wi-Fi.</p>
+        <p style="margin:6px 0 10px">Enter the PIN we gave you to see our phone numbers, the Wi-Fi and the door code.</p>
         <div class="dots" id="dots"></div>
         <div class="pad" id="pad">
           <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
@@ -97,6 +97,22 @@
         <li>We have Amazon Echoes in most rooms. When everyone is getting ready for bed, say out loud:
           <div class="callout"><b>“Alexa, bed preparation.”</b><br>It turns on the white noise machines and puts the house in bedtime mode. This is the best way to make bedtime go smoothly.</div>
         </li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section">Health and bath time</h2>
+  <details>
+    <summary>🩺 Allergies and medications</summary>
+    <div class="body"><p style="margin:6px 0">No known allergies, and no medications needed.</p></div>
+  </details>
+  <details>
+    <summary>🛁 Bath and shower</summary>
+    <div class="body">
+      <ul>
+        <li>We try to make sure everybody gets bathed.</li>
+        <li><b>Lillian and Nolan</b> can take a tub or a shower on their own.</li>
+        <li><b>Reminder for Nolan:</b> he needs to actually wash his body. He will often just sit in the tub to warm up on a cold day.</li>
       </ul>
     </div>
   </details>
@@ -154,7 +170,7 @@
   <details>
     <summary>🏠 Neighbor kids</summary>
     <div class="body">
-      <p style="margin:6px 0">Kids live in the houses on both sides of us, and our kids play with them. They knock on each other's doors to see who can play. Names, ages and addresses are in the unlocked Contacts section at the top.</p>
+      <p style="margin:6px 0">Kids live in the houses on both sides of us, and our kids play with them. They knock on each other's doors to see who can play. Names, ages and addresses are in the unlocked Contacts section at the top. The front door emergency code (for a locked-out kid) is there too.</p>
     </div>
   </details>
 
@@ -236,8 +252,9 @@ function renderContacts(c) {
   const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
     `<div class="person"><span>${x.name}</span><a href="tel:${String(x.phone).replace(/[^+\d]/g,"")}">${x.phone}</a></div>`).join("") : "";
   const box = document.getElementById("contacts");
+  const door = c.doorCode ? `<div class="grp">If a kid gets locked out</div><div class="person"><span>Front door emergency code<br><span style="color:var(--mute);font-size:.85rem">Using it sends us an alert, so we will know it was used.</span></span><b style="font-size:1.3rem;letter-spacing:.1em">${c.doorCode}</b></div>` : "";
   const nb = (c.neighbors || []).map(n => `<div class="person"><span><b>${n.address}</b><br>${n.kids.map(k => `${k.name} (about ${k.age})`).join(", ")}</span></div>`).join("");
-  box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency)
+  box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency) + door
     + (nb ? `<div class="grp">Neighbor kids who play with ours</div>${nb}<p style="margin:6px 0;color:var(--mute);font-size:.85rem">Ages are approximate as of December 2026.</p>` : "");
   box.hidden = false;
   if (c.wifi) {
