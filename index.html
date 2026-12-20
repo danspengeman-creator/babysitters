@@ -101,6 +101,36 @@
     </div>
   </details>
 
+  <h2 class="section">Out and about</h2>
+  <details>
+    <summary>🌳 Parks around town</summary>
+    <div class="body">
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Blackberry+Bay+Park+Oceanport+NJ" target="_blank" rel="noopener">Blackberry Bay Park</a>: one of our usual spots.</li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Oceanport+Community+Center+NJ" target="_blank" rel="noopener">The Community Center</a>: the other place we usually go.</li>
+        <li>Charles Park is close, but it is not an easy walk from the house.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>🛴 Where the kids can go on their own</summary>
+    <div class="body">
+      <p style="margin:6px 0"><b>Lillian</b> is fine to go off on her own. She has an electric scooter and can ride around and go where she wants, for the most part.</p>
+      <p style="margin:6px 0"><b>Nolan</b> may go to <b>Sagamore</b>, the street behind us, to play with the back-door neighbors. <b>Daytime only.</b></p>
+      <ul>
+        <li>He can ride his bike or dirt bike partway down Monmouth Boulevard and over to Sagamore.</li>
+        <li>He needs to come back when he is done.</li>
+        <li>He is also allowed to climb the back fence between our yard and theirs.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>🏠 Neighbor kids</summary>
+    <div class="body">
+      <p style="margin:6px 0">Kids live in the houses on both sides of us, and our kids play with them. They knock on each other's doors to see who can play. Names, ages and addresses are in the unlocked Contacts section at the top.</p>
+    </div>
+  </details>
+
   <h2 class="section">House</h2>
   <details>
     <summary>📺 After the kids are asleep</summary>
@@ -145,7 +175,10 @@ const KIDS = [
       "&nbsp;&nbsp;• <b>Harry Potter</b> crafts: draw a wand or house crest, design a Hogwarts letter, make potion labels.",
       "&nbsp;&nbsp;• <b>Cardboard builds</b>: she likes turning cardboard that is headed for recycling into something new. Ideas: a dollhouse or castle, a costume (mask, crown, wizard hat), a marble run, a puppet theater, a Hogwarts Express train." ] },
   { name:"Nolan", emoji:"🚀", birthday:"2019-12-24", items:[
-      "Add Nolan's notes here (food, allergies, rules, screen time)." ] },
+      "<b>Loves:</b> dirt bikes, quads and ATVs.",
+      "<b>Activity ideas:</b>",
+      "&nbsp;&nbsp;• <b>Cardboard projects</b>: cut cardboard out and build things with him.",
+      "&nbsp;&nbsp;• <b>Whittling</b>: he has several pocket knives and whittling knives and likes making things out of sticks. Stay with him while he uses them." ] },
   { name:"Mabel", emoji:"🌼", birthday:"2022-05-02", items:[
       "Mabel usually has <b>dinner, then a snack after</b>. That is okay." ] },
 ];
@@ -176,7 +209,9 @@ function renderContacts(c) {
   const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
     `<div class="person"><span>${x.name}</span><a href="tel:${String(x.phone).replace(/[^+\d]/g,"")}">${x.phone}</a></div>`).join("") : "";
   const box = document.getElementById("contacts");
-  box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency);
+  const nb = (c.neighbors || []).map(n => `<div class="person"><span><b>${n.address}</b><br>${n.kids.map(k => `${k.name} (about ${k.age})`).join(", ")}</span></div>`).join("");
+  box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency)
+    + (nb ? `<div class="grp">Neighbor kids who play with ours</div>${nb}<p style="margin:6px 0;color:var(--mute);font-size:.85rem">Ages are approximate as of December 2026.</p>` : "");
   box.hidden = false;
   if (c.wifi) {
     document.getElementById("wifiInfo").innerHTML = `<b>Network</b><code>${c.wifi.ssid}</code><b>Password</b><code>${c.wifi.password}</code>`;
