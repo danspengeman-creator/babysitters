@@ -140,8 +140,10 @@ function show() {
   const text = location.href.split("#")[0];
   document.getElementById("mTitle").textContent = "Scan to open this page";
   document.getElementById("mSub").textContent = "Point your phone camera at the code.";
-  document.getElementById("qr").innerHTML = qrSvg(text);
-  document.getElementById("mUrl").textContent = text;
+  const qrBox = document.getElementById("qr");
+  qrBox.innerHTML = '<img src="qr.png" alt="QR code for this page">';
+  qrBox.firstChild.onerror = () => { qrBox.innerHTML = qrSvg(text); };
+  document.getElementById("mUrl").textContent = "";
   modal.classList.add("show");
 }
 document.getElementById("shareBtn").onclick = show;
