@@ -150,7 +150,7 @@ document.getElementById("kids").innerHTML = KIDS.map(k => `
   </details>`).join("");
 
 // ---- Contacts (fetched from Apps Script only with the right passcode) ----
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfnp1Jtg57ldYZlKiSY5-zkrDwgn6U6ctHCzc3jf4nClY1Rh5cTacoO1Ms2l2yOSf9MA/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyA3hCVdjXVOBC67zOseYuIhuXC_DJ09FmloXznBJtPgL4MnQ5XCR6hAhxtO7MeXwZjvQ/exec";
 const lockMsg = document.getElementById("lockMsg");
 function renderContacts(c) {
   const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
