@@ -128,6 +128,7 @@
   <details>
     <summary>🍽️ Lunch and dinner ideas</summary>
     <div class="body">
+      <div class="callout"><b>Help yourself!</b> Babysitters are welcome to any food we have in the house.</div>
       <div class="grp">All three will eat</div>
       <ul>
         <li>Quesadillas</li>
@@ -256,7 +257,7 @@ document.getElementById("kids").innerHTML = KIDS.map(k => `
   </details>`).join("");
 
 // ---- Contacts (fetched from Apps Script only with the right passcode) ----
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrayoBE53BL3LlgWA2SEUqEVIXzbWvPOxcs7e9DuxtaTzlOVUTaS3WmEPAB7MsfuRxTg/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyKBvUU3zUVWdqa1g77CB_Ihgi7EFiS6AQf1a7rhSMsscq5CNptZWhgJGXeIZbK6sHxQ/exec";
 const lockMsg = document.getElementById("lockMsg");
 function renderContacts(c) {
   const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
