@@ -31,6 +31,11 @@
   .wifi b { color:var(--mute); font-weight:600; }
   .wifi code { font-size:1.05rem; background:#f1eff8; padding:3px 8px; border-radius:6px; word-break:break-all; }
   .empty { color:var(--mute); font-style:italic; }
+  .lock input { font-size:1rem; padding:9px 12px; border:1px solid var(--line); border-radius:10px; width:11em; }
+  .lock .msg { color:#b3261e; margin:8px 0 0; min-height:1.2em; }
+  .grp { font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:12px 0 4px; }
+  .person { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+  .person a { color:var(--accent); font-weight:700; text-decoration:none; font-size:1.05rem; }
   /* modal */
   #modal { position:fixed; inset:0; background:rgba(20,18,35,.7); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
   #modal.show { display:flex; }
@@ -51,6 +56,19 @@
 </header>
 
 <main>
+  <h2 class="section">Contacts</h2>
+  <details open>
+    <summary>📞 Parents and emergency numbers</summary>
+    <div class="body">
+      <div id="lock" class="lock">
+        <p style="margin:6px 0 10px">Enter the passcode we gave you to see our phone numbers.</p>
+        <form id="lockForm"><input id="code" type="password" autocomplete="off" placeholder="Passcode"> <button class="btn alt" type="submit">Unlock</button></form>
+        <p class="msg" id="lockMsg"></p>
+      </div>
+      <div id="contacts" hidden></div>
+    </div>
+  </details>
+
   <h2 class="section">The kids</h2>
   <div id="kids"></div>
 
@@ -129,6 +147,35 @@ document.getElementById("kids").innerHTML = KIDS.map(k => `
       <ul>${k.items.map(i => `<li>${i}</li>`).join("")}</ul>
     </div>
   </details>`).join("");
+
+// ---- Contacts (fetched from Apps Script only with the right passcode) ----
+const APPS_SCRIPT_URL = ""; // paste the deployed web app URL (ends in /exec)
+const lockMsg = document.getElementById("lockMsg");
+function renderContacts(c) {
+  const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
+    `<div class="person"><span>${x.name}</span><a href="tel:${String(x.phone).replace(/[^+\d]/g,"")}">${x.phone}</a></div>`).join("") : "";
+  const box = document.getElementById("contacts");
+  box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency);
+  box.hidden = false;
+  document.getElementById("lock").hidden = true;
+}
+async function unlock(code, quiet) {
+  if (!APPS_SCRIPT_URL) { lockMsg.textContent = "Contacts are not set up yet."; return; }
+  lockMsg.style.color = "var(--mute)"; lockMsg.textContent = "Checking...";
+  try {
+    const r = await fetch(APPS_SCRIPT_URL + "?action=contacts&code=" + encodeURIComponent(code));
+    const d = await r.json();
+    if (d.ok) { sessionStorage.setItem("code", code); renderContacts(d.contacts); return; }
+    sessionStorage.removeItem("code");
+    lockMsg.style.color = "#b3261e";
+    lockMsg.textContent = quiet ? "" : (d.message || "Could not unlock.");
+  } catch (err) {
+    lockMsg.style.color = "#b3261e";
+    lockMsg.textContent = quiet ? "" : "Could not reach the server. Check your connection.";
+  }
+}
+document.getElementById("lockForm").onsubmit = e => { e.preventDefault(); unlock(document.getElementById("code").value.trim()); };
+if (sessionStorage.getItem("code")) unlock(sessionStorage.getItem("code"), true);
 
 // ---- QR modal ----
 function qrSvg(text) {
