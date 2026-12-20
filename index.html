@@ -252,7 +252,7 @@ function renderContacts(c) {
   const grp = (title, list) => list && list.length ? `<div class="grp">${title}</div>` + list.map(x =>
     `<div class="person"><span>${x.name}</span><a href="tel:${String(x.phone).replace(/[^+\d]/g,"")}">${x.phone}</a></div>`).join("") : "";
   const box = document.getElementById("contacts");
-  const door = c.doorCode ? `<div class="grp">If a kid gets locked out</div><div class="person"><span>Front door emergency code<br><span style="color:var(--mute);font-size:.85rem">Using it sends us an alert, so we will know it was used.</span></span><b style="font-size:1.3rem;letter-spacing:.1em">${c.doorCode}</b></div>` : "";
+  const door = c.doorCode ? `<div class="grp">If a kid gets locked out</div><div class="person"><span>Front door emergency code<br><span style="color:var(--mute);font-size:.85rem">Works 9 AM to 10 PM only. Using it sends us an alert, so we will know it was used.</span></span><b style="font-size:1.3rem;letter-spacing:.1em">${c.doorCode}</b></div>` : "";
   const nb = (c.neighbors || []).map(n => `<div class="person"><span><b>${n.address}</b><br>${n.kids.map(k => `${k.name} (about ${k.age})`).join(", ")}</span></div>`).join("");
   box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency) + door
     + (nb ? `<div class="grp">Neighbor kids who play with ours</div>${nb}<p style="margin:6px 0;color:var(--mute);font-size:.85rem">Ages are approximate as of December 2026.</p>` : "");
@@ -279,7 +279,7 @@ async function unlock(code, quiet) {
     lockMsg.textContent = quiet ? "" : "Could not reach the server. Check your connection.";
   }
 }
-const PIN_LENGTH = 4;
+const PIN_LENGTH = 3;
 let pin = "", busy = false;
 const dots = document.getElementById("dots");
 dots.innerHTML = "<i></i>".repeat(PIN_LENGTH);
