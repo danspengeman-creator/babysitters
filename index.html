@@ -279,7 +279,7 @@ async function unlock(code, quiet) {
     lockMsg.textContent = quiet ? "" : "Could not reach the server. Check your connection.";
   }
 }
-const PIN_LENGTH = 3;
+const PIN_LENGTH = 4;
 let pin = "", busy = false;
 const dots = document.getElementById("dots");
 dots.innerHTML = "<i></i>".repeat(PIN_LENGTH);
