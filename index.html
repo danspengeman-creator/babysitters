@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Babysitter Guide</title>
+<style>
+  :root { --bg:#f6f4fb; --card:#fff; --ink:#26233a; --mute:#6b6880; --accent:#7c5cbf; --line:#e6e2f2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:linear-gradient(135deg,#7c5cbf,#4f8fd6); color:#fff; padding:28px 20px 24px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; }
+  header p { margin:0 0 16px; opacity:.92; }
+  .btn { background:#fff; color:var(--accent); border:0; border-radius:999px; padding:12px 22px; font-size:1.05rem; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  .btn.alt { background:var(--accent); color:#fff; box-shadow:none; padding:8px 14px; font-size:.9rem; }
+  main { max-width:720px; margin:0 auto; padding:18px 14px 50px; }
+  h2.section { font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin:26px 4px 8px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:700; font-size:1.08rem; list-style:none; display:flex; align-items:center; gap:10px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"▸"; margin-left:auto; color:var(--mute); transition:transform .15s; }
+  details[open] > summary::after { transform:rotate(90deg); }
+  summary .age { font-weight:500; color:var(--mute); font-size:.92rem; }
+  .body { padding:0 16px 14px; }
+  .body ul { margin:6px 0; padding-left:20px; }
+  .body li { margin:5px 0; }
+  .tag { display:inline-block; background:#efeafa; color:var(--accent); border-radius:8px; padding:1px 8px; font-size:.85rem; font-weight:600; }
+  .callout { background:#fff7e0; border:1px solid #f0dfa0; border-radius:10px; padding:10px 12px; margin:8px 0; }
+  .wifi { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; align-items:center; }
+  .wifi b { color:var(--mute); font-weight:600; }
+  .wifi code { font-size:1.05rem; background:#f1eff8; padding:3px 8px; border-radius:6px; word-break:break-all; }
+  .empty { color:var(--mute); font-style:italic; }
+  /* modal */
+  #modal { position:fixed; inset:0; background:rgba(20,18,35,.7); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
+  #modal.show { display:flex; }
+  .sheet { background:#fff; border-radius:18px; padding:22px; max-width:420px; width:100%; text-align:center; }
+  .sheet h3 { margin:0 0 4px; } .sheet p { color:var(--mute); margin:0 0 14px; }
+  .sheet svg, .sheet img { width:100%; max-width:320px; height:auto; }
+  .sheet .url { font-size:.78rem; word-break:break-all; color:var(--mute); margin:10px 0 14px; }
+  .tabs { display:flex; gap:6px; justify-content:center; margin-bottom:12px; }
+  .tabs button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; font-weight:600; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Welcome, and thank you! 👋</h1>
+  <p>Everything you need for the kids, in one place.</p>
+  <button class="btn" id="shareBtn">Share QR code to this page</button>
+</header>
+
+<main>
+  <h2 class="section">The kids</h2>
+  <div id="kids"></div>
+
+  <h2 class="section">Bedtime routine (all the kids)</h2>
+  <details open>
+    <summary>🌙 Getting everyone to bed</summary>
+    <div class="body">
+      <ul>
+        <li>Aim for bedtime around <span class="tag">7:30 to 8:00 PM</span>.</li>
+        <li>Routine: <b>brush teeth</b>, <b>pajamas</b>, then <b>read a book</b> (for pretty much everyone).</li>
+        <li>We have Amazon Echoes in most rooms. When everyone is getting ready for bed, say out loud:
+          <div class="callout"><b>“Alexa, bed preparation.”</b><br>It turns on the white noise machines and puts the house in bedtime mode. This is the best way to make bedtime go smoothly.</div>
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section">House</h2>
+  <details>
+    <summary>📺 After the kids are asleep</summary>
+    <div class="body">
+      <ul>
+        <li>We have an <b>NVIDIA Shield</b> for YouTube, Netflix and other streaming. No cable, it is all streaming.</li>
+        <li>The remote is on the <b>left side of the fireplace mantle</b>.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>📶 Wi-Fi</summary>
+    <div class="body">
+      <p style="margin:6px 0">Guest Wi-Fi details are on the printed QR code posted in the house. Just scan it with your phone camera.</p>
+    </div>
+  </details>
+  <details>
+    <summary>📝 Household rules and tips</summary>
+    <div class="body"><p class="empty">More coming soon.</p></div>
+  </details>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 id="mTitle"></h3><p id="mSub"></p>
+    <div id="qr"></div>
+    <div class="url" id="mUrl"></div>
+    <button class="btn alt" id="closeBtn">Close</button>
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+// ---- Kids: edit here. Ages are computed from birthdays automatically. ----
+const KIDS = [
+  { name:"Lillian", emoji:"🦋", birthday:"2017-06-11", items:[
+      "Add Lillian's notes here (food, allergies, rules, screen time)." ] },
+  { name:"Nolan", emoji:"🚀", birthday:"2019-12-24", items:[
+      "Add Nolan's notes here (food, allergies, rules, screen time)." ] },
+  { name:"Mabel", emoji:"🌼", birthday:"2022-05-02", items:[
+      "Mabel usually has <b>dinner, then a snack after</b>. That is okay." ] },
+];
+
+function ageOf(iso, now=new Date()) {
+  const [y,m,d] = iso.split("-").map(Number);
+  let a = now.getFullYear() - y;
+  if (now.getMonth()+1 < m || (now.getMonth()+1 === m && now.getDate() < d)) a--;
+  return a;
+}
+function fmtBday(iso) {
+  const [y,m,d] = iso.split("-").map(Number);
+  return new Date(y, m-1, d).toLocaleDateString(undefined, {month:"long", day:"numeric"});
+}
+document.getElementById("kids").innerHTML = KIDS.map(k => `
+  <details>
+    <summary>${k.emoji} ${k.name} <span class="age">${ageOf(k.birthday)} years old</span></summary>
+    <div class="body">
+      <p style="margin:0 0 6px;color:var(--mute)">Birthday: ${fmtBday(k.birthday)}</p>
+      <ul>${k.items.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  </details>`).join("");
+
+// ---- QR modal ----
+function qrSvg(text) {
+  const qr = qrcode(0, "M"); qr.addData(text); qr.make();
+  return qr.createSvgTag({ cellSize:6, margin:2, scalable:true });
+}
+const modal = document.getElementById("modal");
+function show() {
+  const text = location.href.split("#")[0];
+  document.getElementById("mTitle").textContent = "Scan to open this page";
+  document.getElementById("mSub").textContent = "Point your phone camera at the code.";
+  document.getElementById("qr").innerHTML = qrSvg(text);
+  document.getElementById("mUrl").textContent = text;
+  modal.classList.add("show");
+}
+document.getElementById("shareBtn").onclick = show;
+document.getElementById("closeBtn").onclick = () => modal.classList.remove("show");
+modal.onclick = e => { if (e.target === modal) modal.classList.remove("show"); };
+</script>
+</body>
+</html>
