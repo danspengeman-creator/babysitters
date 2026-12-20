@@ -99,7 +99,8 @@
   <details>
     <summary>📶 Wi-Fi</summary>
     <div class="body">
-      <p style="margin:6px 0">Guest Wi-Fi details are on the printed QR code posted in the house. Just scan it with your phone camera.</p>
+      <p id="wifiLocked" style="margin:6px 0">Unlock the passcode box under Contacts above to see the guest Wi-Fi.</p>
+      <div class="wifi" id="wifiInfo" hidden></div>
     </div>
   </details>
   <details>
@@ -157,6 +158,11 @@ function renderContacts(c) {
   const box = document.getElementById("contacts");
   box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency);
   box.hidden = false;
+  if (c.wifi) {
+    document.getElementById("wifiInfo").innerHTML = `<b>Network</b><code>${c.wifi.ssid}</code><b>Password</b><code>${c.wifi.password}</code>`;
+    document.getElementById("wifiInfo").hidden = false;
+    document.getElementById("wifiLocked").hidden = true;
+  }
   document.getElementById("lock").hidden = true;
 }
 async function unlock(code, quiet) {
