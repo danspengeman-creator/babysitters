@@ -45,6 +45,7 @@
   .grp { font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:12px 0 4px; }
   .person { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
   .person a { color:var(--accent); font-weight:700; text-decoration:none; font-size:1.05rem; }
+  .share { text-align:center; margin:16px 0 4px; }
   /* modal */
   #modal { position:fixed; inset:0; background:rgba(20,18,35,.7); display:none; align-items:center; justify-content:center; padding:16px; z-index:10; }
   #modal.show { display:flex; }
@@ -257,6 +258,13 @@ function renderContacts(c) {
   box.innerHTML = grp("Parents", c.parents) + grp("Emergency if unreachable", c.emergency) + door
     + (nb ? `<div class="grp">Neighbor kids who play with ours</div>${nb}<p style="margin:6px 0;color:var(--mute);font-size:.85rem">Ages are approximate as of December 2026.</p>` : "");
   box.hidden = false;
+  if (c.shareText) {
+    const text = c.shareText.replace("{link}", location.href.split("#")[0].split("?")[0]);
+    const row = document.createElement("div");
+    row.className = "share";
+    row.innerHTML = `<a class="btn alt" style="text-decoration:none;display:inline-block" href="sms:?&body=${encodeURIComponent(text)}">💬 Text this page to a sitter</a>`;
+    box.appendChild(row);
+  }
   if (c.wifi) {
     document.getElementById("wifiInfo").innerHTML = `<b>Network</b><code>${c.wifi.ssid}</code><b>Password</b><code>${c.wifi.password}</code>`;
     document.getElementById("wifiInfo").hidden = false;
